@@ -6,6 +6,184 @@
   <meta name="description" content="Kumpulan proyek Informatika saya.">
   <title>Proyek Informatika Saya</title>
   <link rel="stylesheet" href="style-projek.css">
+  <style>
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes iconBounce {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+      }
+      45% {
+        transform: scale(1.14) rotate(-4deg);
+      }
+      75% {
+        transform: scale(1.06) rotate(3deg);
+      }
+    }
+
+    @keyframes rippleOut {
+      to {
+        transform: scale(3.5);
+        opacity: 0;
+      }
+    }
+
+    .hero,
+    .intro,
+    .note {
+      animation: fadeUp 0.65s ease both;
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      animation: fadeUp 0.65s ease both;
+    }
+
+    .project-card:nth-child(1) { animation-delay: 0.08s; }
+    .project-card:nth-child(2) { animation-delay: 0.16s; }
+    .project-card:nth-child(3) { animation-delay: 0.24s; }
+    .project-card:nth-child(4) { animation-delay: 0.32s; }
+    .project-card:nth-child(5) { animation-delay: 0.4s; }
+
+    .project-visual span {
+      display: inline-block;
+      transition: transform 0.28s ease;
+    }
+
+    .project-card:hover .project-visual span {
+      animation: iconBounce 0.6s ease;
+    }
+
+    .project-card:active {
+      transform: scale(0.985);
+    }
+
+    .project-card.is-selected {
+      box-shadow: 0 0 0 2px #50698D, 0 12px 25px rgba(16, 43, 83, 0.16);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .detail-toggle-btn {
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 8px;
+      border: 1px solid rgba(16, 43, 83, 0.22);
+      background: rgba(255, 255, 255, 0.55);
+      color: #102B53;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.2s ease;
+    }
+
+    .detail-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .detail-toggle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .project-extra {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin-top: 0;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.5);
+      border-left: 3px solid #4E7AB1;
+      font-size: 13px;
+      line-height: 1.55;
+      transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease, padding 0.3s ease;
+    }
+
+    .project-extra.open {
+      max-height: 180px;
+      opacity: 1;
+      margin-top: 12px;
+      padding: 10px 12px;
+    }
+
+    .tags span {
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .tags span:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .tags span:active {
+      transform: scale(0.93);
+    }
+
+    .project-link,
+    .brand,
+    .back-link,
+    .footer a {
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .project-link:active,
+    .brand:active,
+    .back-link:active,
+    .footer a:active {
+      transform: scale(0.96);
+    }
+
+    .ripple-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: scale(0);
+      animation: rippleOut 0.55s ease-out forwards;
+      pointer-events: none;
+    }
+
+    .toast-notif {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #102B53;
+      color: #f6f1f8;
+      border: 1px solid #7D9FC0;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      box-shadow: 0 8px 20px rgba(16, 43, 83, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast-notif.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -33,7 +211,13 @@
           <span class="category">HTML &amp; CSS</span><h3>Website Portofolio</h3>
           <p>Membuat website pribadi yang berisi profil, kemampuan akademik, karya, dan informasi kontak.</p>
           <div class="tags"><span>HTML</span><span>CSS</span><span>GitHub Pages</span></div>
-          <a class="project-link" href="index.html">Lihat hasil proyek ↗</a>
+          <div class="card-actions">
+            <a class="project-link" href="index.html">Lihat hasil proyek ↗</a>
+            <button type="button" class="detail-toggle-btn">Detail proyek ▾</button>
+          </div>
+          <div class="project-extra">
+            Latihan menyusun struktur halaman web, mengatur warna serta tata letak, dan membuat tampilan terasa lebih hidup.
+          </div>
         </div>
       </article>
 
@@ -43,7 +227,13 @@
           <span class="category">Arduino</span><h3>LED dan Blink</h3>
           <p>Mengendalikan LED agar menyala dan mati secara bergantian menggunakan program Arduino.</p>
           <div class="tags"><span>Arduino</span><span>LED</span><span>Wokwi</span></div>
-          <a class="project-link" href="https://wokwi.com/projects/481034108440417281">Lihat hasil proyek ↗</a>
+          <div class="card-actions">
+            <a class="project-link" href="https://wokwi.com/projects/481034108440417281">Lihat hasil proyek ↗</a>
+            <button type="button" class="detail-toggle-btn">Detail proyek ▾</button>
+          </div>
+          <div class="project-extra">
+            Langkah awal memahami alur kerja mikrokontroler, pin output, dan jeda waktu (delay) di simulasi Wokwi.
+          </div>
         </div>
       </article>
 
@@ -53,7 +243,13 @@
           <span class="category">Arduino</span><h3>Lampu Lalu Lintas</h3>
           <p>Membuat simulasi lampu lalu lintas dengan urutan nyala LED merah, kuning, dan hijau.</p>
           <div class="tags"><span>Arduino</span><span>LED</span><span>Logika</span></div>
-          <a class="project-link" href="https://wokwi.com/projects/481033336674544641">Lihat hasil proyek ↗</a>
+          <div class="card-actions">
+            <a class="project-link" href="https://wokwi.com/projects/481033336674544641">Lihat hasil proyek ↗</a>
+            <button type="button" class="detail-toggle-btn">Detail proyek ▾</button>
+          </div>
+          <div class="project-extra">
+            Melatih logika urutan waktu dan koordinasi beberapa LED agar pola nyalanya tertib seperti lampu lalu lintas.
+          </div>
         </div>
       </article>
 
@@ -63,7 +259,13 @@
           <span class="category">Arduino &amp; Sensor</span><h3>Sensor RFID</h3>
           <p>Mendeteksi objek menggunakan sensor RFID dan menampilkan hasil pembacaan sensor.</p>
           <div class="tags"><span>Arduino</span><span>HC-SR04</span><span>Wokwi</span></div>
-          <a class="project-link" href="https://wokwi.com/projects/481015074080881665">Lihat hasil proyek ↗</a>
+          <div class="card-actions">
+            <a class="project-link" href="https://wokwi.com/projects/481015074080881665">Lihat hasil proyek ↗</a>
+            <button type="button" class="detail-toggle-btn">Detail proyek ▾</button>
+          </div>
+          <div class="project-extra">
+            Belajar membaca input dari sensor dan merespons kondisi tertentu berdasarkan hasil deteksi.
+          </div>
         </div>
       </article>
 
@@ -73,7 +275,13 @@
           <span class="category">Arduino</span><h3>LCD dan Push Button</h3>
           <p>Menggunakan tombol sebagai input dan LCD I2C untuk menampilkan informasi sederhana.</p>
           <div class="tags"><span>Arduino</span><span>LCD I2C</span><span>Input</span></div>
-          <a class="project-link" href="https://wokwi.com/projects/481031515903379457">Lihat hasil proyek ↗</a>
+          <div class="card-actions">
+            <a class="project-link" href="https://wokwi.com/projects/481031515903379457">Lihat hasil proyek ↗</a>
+            <button type="button" class="detail-toggle-btn">Detail proyek ▾</button>
+          </div>
+          <div class="project-extra">
+            Menghubungkan aksi tekan tombol dengan perubahan teks yang tampil di layar LCD I2C.
+          </div>
         </div>
       </article>
     </section>
@@ -88,5 +296,77 @@
     <p>© 2026 ann · Dibuat dengan HTML dan CSS</p>
     <a href="index.html">Kembali ke halaman utama ↑</a>
   </footer>
+
+  <div id="toast" class="toast-notif"></div>
+
+  <script>
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 1800);
+    }
+
+    function createRipple(event, element) {
+      const rect = element.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const x = event.clientX - rect.left - size / 2;
+      const y = event.clientY - rect.top - size / 2;
+
+      const ripple = document.createElement("span");
+      ripple.className = "ripple-circle";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+
+      element.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove());
+    }
+
+    document.querySelectorAll(".project-card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a, button, .tags span, .project-extra")) return;
+        createRipple(e, card);
+        card.classList.toggle("is-selected");
+      });
+    });
+
+    document.querySelectorAll(".detail-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const card = btn.closest(".project-card");
+        const extra = card ? card.querySelector(".project-extra") : null;
+        if (card) {
+          createRipple(e, card);
+          card.classList.add("is-selected");
+        }
+        if (extra) {
+          const isOpen = extra.classList.toggle("open");
+          btn.textContent = isOpen ? "Tutup detail ▴" : "Detail proyek ▾";
+        }
+      });
+    });
+
+    document.querySelectorAll(".tags span").forEach((tag) => {
+      tag.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showToast(`Topik: ${tag.textContent}`);
+      });
+    });
+
+    document.querySelectorAll(".project-link").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const title = link.closest(".project-card")?.querySelector("h3")?.textContent || "proyek";
+        showToast(`Membuka ${title}...`);
+      });
+    });
+  </script>
 </body>
 </html>

@@ -6,6 +6,183 @@
   <meta name="description" content="Kumpulan proyek Content Creator saya.">
   <title>Proyek Content Creator Saya</title>
   <link rel="stylesheet" href="style3_projek.css">
+  <style>
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes creatorPop {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+      }
+      45% {
+        transform: scale(1.15) rotate(-4deg);
+      }
+      75% {
+        transform: scale(1.06) rotate(4deg);
+      }
+    }
+
+    @keyframes rippleOut {
+      to {
+        transform: scale(3.5);
+        opacity: 0;
+      }
+    }
+
+    .hero,
+    .intro,
+    .note {
+      animation: fadeUp 0.65s ease both;
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      animation: fadeUp 0.65s ease both;
+    }
+
+    .project-card:nth-of-type(1) { animation-delay: 0.08s; }
+    .project-card:nth-of-type(2) { animation-delay: 0.16s; }
+    .project-card:nth-of-type(3) { animation-delay: 0.24s; }
+    .project-card:nth-of-type(4) { animation-delay: 0.32s; }
+
+    .project-visual span {
+      display: inline-block;
+      transition: transform 0.28s ease;
+    }
+
+    .project-card:hover .project-visual span {
+      animation: creatorPop 0.65s ease;
+    }
+
+    .project-card:active {
+      transform: scale(0.985);
+    }
+
+    .project-card.is-selected {
+      box-shadow: 0 0 0 2px #50698D, 0 12px 25px rgba(16, 43, 83, 0.16);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 4px;
+    }
+
+    .detail-toggle-btn {
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 8px;
+      border: 1px solid rgba(16, 43, 83, 0.22);
+      background: rgba(255, 255, 255, 0.55);
+      color: #102B53;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.2s ease;
+    }
+
+    .detail-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .detail-toggle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .project-extra {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin-top: 0;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.5);
+      border-left: 3px solid #4E7AB1;
+      font-size: 13px;
+      line-height: 1.55;
+      transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease, padding 0.3s ease;
+    }
+
+    .project-extra.open {
+      max-height: 180px;
+      opacity: 1;
+      margin-top: 12px;
+      padding: 10px 12px;
+    }
+
+    .tags span {
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .tags span:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .tags span:active {
+      transform: scale(0.93);
+    }
+
+    .project-link,
+    .brand,
+    .back-link,
+    .footer a {
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .project-link:active,
+    .brand:active,
+    .back-link:active,
+    .footer a:active {
+      transform: scale(0.96);
+    }
+
+    .ripple-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: scale(0);
+      animation: rippleOut 0.55s ease-out forwards;
+      pointer-events: none;
+    }
+
+    .toast-notif {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #102B53;
+      color: #f6f1f8;
+      border: 1px solid #7D9FC0;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      box-shadow: 0 8px 20px rgba(16, 43, 83, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast-notif.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -32,7 +209,13 @@
           <span class="category">Desain Visual</span><h3>Thumbnail YouTube &amp; Banner</h3>
           <p>Merancang visual grafis yang menarik perhatian penonton untuk sampul video dan banner kanal.</p>
           <div class="tags"><span>Canva</span><span>Photoshop</span><span>Thumbnail</span></div>
-          <a class="project-link" href="https://youtube.com/@farennan?si=p6dzTNUshATk8AoA" width="100%" height="25%">Lihat karya ↗</a>
+          <div class="card-actions">
+            <a class="project-link" href="https://youtube.com/@farennan?si=p6dzTNUshATk8AoA" width="100%" height="25%">Lihat karya ↗</a>
+            <button type="button" class="detail-toggle-btn">Detail proyek ▾</button>
+          </div>
+          <div class="project-extra">
+            Memperhatikan ukuran teks, kontras warna, dan fokus visual supaya sampul konten mudah terbaca saat di-scroll.
+          </div>
         </div>
       </article>
 
@@ -42,7 +225,13 @@
           <span class="category">Desainn visual</span><h3> Feed Instagram </h3>
           <p>Merancang visual grafis yang menarik perhatian di instagram.</p>
           <div class="tags"><span>Canva</span><span>Photoshop</span><span>Thumbnail</span></div>
-          <a class="project-link" href="https://www.instagram.com/gall8ry_?jplx=NHlwdjk0cmFncmFy" width="100%" height="25%">Lihat karya ↗</a>
+          <div class="card-actions">
+            <a class="project-link" href="https://www.instagram.com/gall8ry_?jplx=NHlwdjk0cmFncmFy" width="100%" height="25%">Lihat karya ↗</a>
+            <button type="button" class="detail-toggle-btn">Detail proyek ▾</button>
+          </div>
+          <div class="project-extra">
+            Menjaga keselarasan palet warna, tipografi, dan tata letak agar tampilan feed terlihat rapi dan menyatu.
+          </div>
         </div>
       </article>
 
@@ -52,8 +241,14 @@
           <span class="category">Copywriting</span><h3>Naskah &amp; Caption Kreatif</h3>
           <p>Menulis naskah (script) video yang terstruktur serta caption      media sosial yang memancing keterlibatan pembaca.</p>
           <div class="tags"><span>Scriptwriting</span><span>Copywriting</span><span>Hook</span></div>
-          <a class="project-link" href="Salsabilla_Script.docx" width="100%" height="25%">Lihat karya 1 ↗</a>
-          <a class="project-link" href="https://www.instagram.com/reel/DbIuczhvv86/?knvt=NWNuMjJybXhvMDRp" width="100%" height="25%">Lihat karya 2↗</a
+          <div class="card-actions">
+            <a class="project-link" href="https://docs.google.com/document/d/16BrJWOYnMbJrO9lL-9Nc2y0JecCTqO8y/edit?usp=drivesdk&ouid=102794009184819434993&rtpof=true&sd=true" width="100%" height="25%">Lihat karya 1 ↗</a>
+            <a class="project-link" href="https://www.instagram.com/reel/DbIuczhvv86/?knvt=NWNuMjJybXhvMDRp" width="100%" height="25%">Lihat karya 2↗</a>
+            <button type="button" class="detail-toggle-btn">Detail proyek ▾</button>
+          </div>
+          <div class="project-extra">
+            Menyusun pembuka (hook) yang menarik, alur penyampaian yang jelas, serta pesan penutup yang pas dengan audiens.
+          </div>
         </div>
       </article>
 
@@ -64,7 +259,13 @@
           <span class="category">Kolaborasi</span><h3> young creator &amp; Review Produk</h3>
           <p>Membuat proyek kolaborasi kreatif bersama komunitas sekolah/kreator lain.</p>
           <div class="tags"><span>Review</span><span>Collab</span><span>Campaign</span></div>
-          <a class="project-link" href="https://www.instagram.com/saturnusxy?exln=ZmFneHR1NWJicGti">Lihat karya ↗</a>
+          <div class="card-actions">
+            <a class="project-link" href="https://www.instagram.com/saturnusxy?exln=ZmFneHR1NWJicGti">Lihat karya ↗</a>
+            <button type="button" class="detail-toggle-btn">Detail proyek ▾</button>
+          </div>
+          <div class="project-extra">
+            Belajar koordinasi ide, penyampaian informasi yang jujur dan rapi, serta kerja sama dengan rekan kreator.
+          </div>
         </div>
       </article>
     </section>
@@ -79,5 +280,77 @@
     <p>© 2026 ann · Dibuat dengan HTML dan CSS</p>
     <a href="index.html">Kembali ke halaman utama ↑</a>
   </footer>
+
+  <div id="toast" class="toast-notif"></div>
+
+  <script>
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 1800);
+    }
+
+    function createRipple(event, element) {
+      const rect = element.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const x = event.clientX - rect.left - size / 2;
+      const y = event.clientY - rect.top - size / 2;
+
+      const ripple = document.createElement("span");
+      ripple.className = "ripple-circle";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+
+      element.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove());
+    }
+
+    document.querySelectorAll(".project-card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a, button, .tags span, .project-extra")) return;
+        createRipple(e, card);
+        card.classList.toggle("is-selected");
+      });
+    });
+
+    document.querySelectorAll(".detail-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const card = btn.closest(".project-card");
+        const extra = card ? card.querySelector(".project-extra") : null;
+        if (card) {
+          createRipple(e, card);
+          card.classList.add("is-selected");
+        }
+        if (extra) {
+          const isOpen = extra.classList.toggle("open");
+          btn.textContent = isOpen ? "Tutup detail ▴" : "Detail proyek ▾";
+        }
+      });
+    });
+
+    document.querySelectorAll(".tags span").forEach((tag) => {
+      tag.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showToast(`Tag: ${tag.textContent.trim()}`);
+      });
+    });
+
+    document.querySelectorAll(".project-link").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const label = link.textContent.replace("↗", "").trim();
+        showToast(`Membuka ${label}...`);
+      });
+    });
+  </script>
 </body>
 </html>

@@ -6,6 +6,183 @@
   <meta name="description" content="Kumpulan proyek Seni Budaya saya.">
   <title>Proyek Seni Budaya Saya</title>
   <link rel="stylesheet" href="style2-project.css">
+  <style>
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes artFloat {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+      }
+      45% {
+        transform: scale(1.15) rotate(-4deg);
+      }
+      75% {
+        transform: scale(1.06) rotate(4deg);
+      }
+    }
+
+    @keyframes rippleOut {
+      to {
+        transform: scale(3.5);
+        opacity: 0;
+      }
+    }
+
+    .hero,
+    .intro,
+    .note {
+      animation: fadeUp 0.65s ease both;
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      animation: fadeUp 0.65s ease both;
+    }
+
+    .project-card:nth-child(1) { animation-delay: 0.08s; }
+    .project-card:nth-child(2) { animation-delay: 0.16s; }
+    .project-card:nth-child(3) { animation-delay: 0.24s; }
+    .project-card:nth-child(4) { animation-delay: 0.32s; }
+
+    .project-visual span {
+      display: inline-block;
+      transition: transform 0.28s ease;
+    }
+
+    .project-card:hover .project-visual span {
+      animation: artFloat 0.65s ease;
+    }
+
+    .project-card:active {
+      transform: scale(0.985);
+    }
+
+    .project-card.is-selected {
+      box-shadow: 0 0 0 2px #50698D, 0 12px 25px rgba(16, 43, 83, 0.16);
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 4px;
+    }
+
+    .detail-toggle-btn {
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 8px;
+      border: 1px solid rgba(16, 43, 83, 0.22);
+      background: rgba(255, 255, 255, 0.55);
+      color: #102B53;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.2s ease;
+    }
+
+    .detail-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .detail-toggle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .project-extra {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin-top: 0;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.5);
+      border-left: 3px solid #4E7AB1;
+      font-size: 13px;
+      line-height: 1.55;
+      transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease, padding 0.3s ease;
+    }
+
+    .project-extra.open {
+      max-height: 180px;
+      opacity: 1;
+      margin-top: 12px;
+      padding: 10px 12px;
+    }
+
+    .tags span {
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .tags span:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .tags span:active {
+      transform: scale(0.93);
+    }
+
+    .project-link,
+    .brand,
+    .back-link,
+    .footer a {
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .project-link:active,
+    .brand:active,
+    .back-link:active,
+    .footer a:active {
+      transform: scale(0.96);
+    }
+
+    .ripple-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: scale(0);
+      animation: rippleOut 0.55s ease-out forwards;
+      pointer-events: none;
+    }
+
+    .toast-notif {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #102B53;
+      color: #f6f1f8;
+      border: 1px solid #7D9FC0;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      box-shadow: 0 8px 20px rgba(16, 43, 83, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast-notif.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -33,18 +210,30 @@
           <span class="category">Seni Rupa 2D</span><h3>Lukisan &amp; gambar</h3>
           <p>Eksplorasi teknik lukis cat akrilik dengan memfokuskan pada harmoni warna serta pencahayaan. juga menggambar menggunakan teknik dusel dan arsir</p>
           <div class="tags"><span>Cat Air</span><span>Akrilik</span><span>Komposisi</span></div>
-          <a class="project-link" href="#">Lihat karya ↗</a>
+          <div class="card-actions">
+            <a class="project-link" href="https://drive.google.com/file/d/1JAqD9Q48vsP6mP0o5gZcqCcRkfRlA63z/view?usp=drivesdk">Lihat karya ↗</a>
+            <button type="button" class="detail-toggle-btn">Detail karya ▾</button>
+          </div>
+          <div class="project-extra">
+            Latihan bermain gradasi warna, arah cahaya, serta tekstur arsiran dan dusel untuk menghidupkan bidang gambar.
+          </div>
         </div>
       </article>
 
       <article class="project-card">
         <div class="project-visual visual-pink"><span>🎭</span></div>
         <div class="project-content">
-          <span class="category">Seni Teater</span><h3> Teater kelas &amp; Film</h3>
+          <span class="category">Seni Teater</span><h3>Teater kelas &amp; Film</h3>
           <p>Pementasan cerita pendek berbalut ekspresi wajah dan bahasa yang menyentuh.</p>
           <div class="tags"><span>Teater</span><span>Film</span><span>Peran</span></div>
-          <a class="project-link" href="https://youtu.be/1SlsK5rFb3k?si=3tIs5EXFcuPBNHht">Lihat karya film ↗</a>
-          <a class="project-link" href="ptk.jpg">Lihat karya teater ↗</a>
+          <div class="card-actions">
+            <a class="project-link" href="https://youtu.be/1SlsK5rFb3k?si=3tIs5EXFcuPBNHht">Lihat karya film ↗</a>
+            <a class="project-link" href="https://drive.google.com/file/d/1CSaWSb41OHs9J3Mw0ZsE0mXROeLV3auv/view?usp=drivesdk">Lihat karya teater ↗</a>
+            <button type="button" class="detail-toggle-btn">Detail karya ▾</button>
+          </div>
+          <div class="project-extra">
+            Belajar mendalami karakter, intonasi suara, dan gestur supaya emosi cerita sampai ke penonton.
+          </div>
         </div>
       </article>
 
@@ -53,19 +242,30 @@
         <div class="project-content">
           <span class="category">Fotografi &amp; Media</span><h3>Dokumentasi Pemandangan alam</h3>
           <p>Mendokumentasikan segala hal kecil yang indah dari alam</p>
-          <div class="tags"><span>Alam</span><span> Dokumentasi </span><span>Galeri</span></div>
-          <a class="project-link" href="gn.jpg">Lihat karya 1 ↗</a>
-          <a class="project-link" href="pm.jpg">Lihat karya 2↗</a>
+          <div class="tags"><span>Alam</span><span>Dokumentasi</span><span>Galeri</span></div>
+          <div class="card-actions">
+            <a class="project-link" href="https://drive.google.com/file/d/1teH0akDAzrzLVPPcEUPWDOXylU3w63uU/view?usp=drivesdk">Lihat karya ↗</a>
+            <button type="button" class="detail-toggle-btn">Detail karya ▾</button>
+          </div>
+          <div class="project-extra">
+            Menangkap momen tenang dan detail sederhana di sekitar lingkungan lewat sudut pandang kamera.
+          </div>
         </div>
       </article>
 
       <article class="project-card">
         <div class="project-visual visual-slate"><span>✍️</span></div>
         <div class="project-content">
-          <span class="category">Seni Sastra</span><h3> Au 
-          <p> membuat karya tulis fiksi</p>
+          <span class="category">Seni Sastra</span><h3>Au</h3>
+          <p>membuat karya tulis fiksi</p>
           <div class="tags"><span>Apresiasi</span><span>Kritik Seni</span><span>Ulasan</span></div>
-          <a class="project-link" href="https://x.com/z_chanxle/status/1638085178810855424?a=Tj8vMIBipCEStnN5URQ&s=19">Lihat karya ↗</a>
+          <div class="card-actions">
+            <a class="project-link" href="https://x.com/z_chanxle/status/1638085178810855424?a=Tj8vMIBipCEStnN5URQ&s=19">Lihat karya ↗</a>
+            <button type="button" class="detail-toggle-btn">Detail karya ▾</button>
+          </div>
+          <div class="project-extra">
+            Merangkai alur, dialog, dan suasana cerita fiksi agar pembaca bisa ikut merasakan dunianya.
+          </div>
         </div>
       </article>
     </section>
@@ -80,5 +280,77 @@
     <p>© 2026 ann. Dibuat dengan HTML dan CSS</p>
     <a href="index.html">Kembali ke halaman utama ↑</a>
   </footer>
+
+  <div id="toast" class="toast-notif"></div>
+
+  <script>
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 1800);
+    }
+
+    function createRipple(event, element) {
+      const rect = element.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const x = event.clientX - rect.left - size / 2;
+      const y = event.clientY - rect.top - size / 2;
+
+      const ripple = document.createElement("span");
+      ripple.className = "ripple-circle";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+
+      element.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove());
+    }
+
+    document.querySelectorAll(".project-card").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("a, button, .tags span, .project-extra")) return;
+        createRipple(e, card);
+        card.classList.toggle("is-selected");
+      });
+    });
+
+    document.querySelectorAll(".detail-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const card = btn.closest(".project-card");
+        const extra = card ? card.querySelector(".project-extra") : null;
+        if (card) {
+          createRipple(e, card);
+          card.classList.add("is-selected");
+        }
+        if (extra) {
+          const isOpen = extra.classList.toggle("open");
+          btn.textContent = isOpen ? "Tutup detail ▴" : "Detail karya ▾";
+        }
+      });
+    });
+
+    document.querySelectorAll(".tags span").forEach((tag) => {
+      tag.addEventListener("click", (e) => {
+        e.stopPropagation();
+        showToast(`Tag: ${tag.textContent.trim()}`);
+      });
+    });
+
+    document.querySelectorAll(".project-link").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const label = link.textContent.replace("↗", "").trim();
+        showToast(`Membuka ${label}...`);
+      });
+    });
+  </script>
 </body>
 </html>

@@ -4,6 +4,216 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portofolio Pribadi</title>
+    <style>
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulseRing {
+            0% {
+                box-shadow: 0 0 0 0 rgba(58, 80, 116, 0.45);
+            }
+            70% {
+                box-shadow: 0 0 0 12px rgba(58, 80, 116, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(58, 80, 116, 0);
+            }
+        }
+
+        @keyframes rippleOut {
+            to {
+                transform: scale(3.5);
+                opacity: 0;
+            }
+        }
+
+        .anim-section {
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .anim-delay-1 { animation-delay: 0.1s; }
+        .anim-delay-2 { animation-delay: 0.2s; }
+        .anim-delay-3 { animation-delay: 0.3s; }
+        .anim-delay-4 { animation-delay: 0.4s; }
+
+        .anim-card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+        }
+
+        .anim-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(58, 80, 116, 0.14);
+        }
+
+        .anim-card:active {
+            transform: scale(0.985);
+        }
+
+        .anim-card.is-active {
+            background-color: #dce5f2 !important;
+            box-shadow: 0 0 0 2px #5c7095, 0 10px 22px rgba(58, 80, 116, 0.18);
+        }
+
+        .click-badge {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 999px;
+            background-color: #3a5074;
+            color: #cdd7e6;
+            opacity: 0;
+            transform: translateY(-3px) scale(0.9);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            vertical-align: middle;
+        }
+
+        .anim-card.is-active .click-badge {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .view-detail-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #cdd7e6;
+            background-color: #5c7095;
+            border: 1px solid #8293b4;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+        }
+
+        .view-detail-btn:hover {
+            background-color: #3a5074;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(58, 80, 116, 0.18);
+        }
+
+        .view-detail-btn:active {
+            transform: scale(0.96);
+        }
+
+        .detail-panel {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            margin-top: 0;
+            padding: 0 14px;
+            border-radius: 8px;
+            background-color: #e4ebf4;
+            border-left: 3px solid #3a5074;
+            transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease, padding 0.3s ease;
+        }
+
+        .detail-panel.open {
+            max-height: 260px;
+            opacity: 1;
+            margin-top: 12px;
+            padding: 12px 14px;
+        }
+
+        .detail-title {
+            margin: 0 0 6px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.4px;
+            color: #3a5074;
+            text-transform: uppercase;
+        }
+
+        .detail-story {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.65;
+            color: #3a5074;
+        }
+
+        .anim-foto {
+            cursor: pointer;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .anim-foto:hover {
+            transform: scale(1.04);
+            border-color: #3a5074 !important;
+        }
+
+        .anim-foto:active {
+            transform: scale(0.96);
+        }
+
+        .anim-foto.is-pulsing {
+            animation: pulseRing 0.8s ease;
+        }
+
+        .anim-btn {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+        }
+
+        .anim-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 6px 14px rgba(58, 80, 116, 0.22);
+        }
+
+        .anim-btn:active {
+            transform: scale(0.96);
+            filter: brightness(0.95);
+        }
+
+        .ripple-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.45);
+            transform: scale(0);
+            animation: rippleOut 0.55s ease-out forwards;
+            pointer-events: none;
+        }
+
+        .toast-notif {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: #3a5074;
+            color: #cdd7e6;
+            border: 1px solid #a7b3ce;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(58, 80, 116, 0.28);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 999;
+        }
+
+        .toast-notif.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
 </head>
 
 <body style="
@@ -14,7 +224,7 @@
 ">
 
     <!-- Bagian Header -->
-    <header style="
+    <header class="anim-section" style="
         background: linear-gradient(135deg, #3a5074 0%, #5c7095 100%);
         color: #cdd7e6;
         text-align: center;
@@ -28,7 +238,7 @@
     </header>
 
     <!-- Bagian Profil -->
-    <section style="
+    <section class="anim-section anim-delay-1" style="
         text-align: center;
         padding: 30px 20px;
         background-color: #e4ebf4;
@@ -41,6 +251,8 @@
         <img
             src="portofolio.jpg"
             alt="Foto profil"
+            class="anim-foto"
+            title="Klik foto untuk efek pulse"
             style="
                 width: 170px;
                 height: 200px;
@@ -61,7 +273,7 @@
     <!-- Bagian Keahlian -->
     
 <!-- Bagian Kemampuan Akademik -->
-<section style="
+<section class="anim-section anim-delay-2" style="
     background-color: #e4ebf4;
     padding: 25px;
     margin: 20px auto;
@@ -89,7 +301,7 @@
     </p>
 
     <!-- Matematika -->
-    <div style="
+    <div class="anim-card akad-card" style="
         background-color: #cdd7e6;
         padding: 15px;
         margin: 15px 0;
@@ -97,7 +309,7 @@
         border-left: 5px solid #5c7095;
     ">
         <h3 style="margin-top: 0; color: #3a5074;">
-            📐 Matematika
+            📐 Matematika <span class="click-badge">Dipilih ✓</span>
         </h3>
         <p style="color: #3a5074;">
             Mampu memahami konsep dasar Matematika, mampu menganalisis rumus sebuah soal.
@@ -117,10 +329,19 @@
         <p style="font-size: 13px; color: #5c7095;">
             Contoh penguasaan: 75%
         </p>
+        <button type="button" class="view-detail-btn" data-target="detail-mtk">
+            View Detail ▾
+        </button>
+        <div id="detail-mtk" class="detail-panel">
+            <p class="detail-title">Cerita Belajar Matematika</p>
+            <p class="detail-story">
+                Awalnya aku sering merasa kewalahan pas ketemu soal cerita yang rumusnya muter-muter, tapi makin ke sini aku mulai terbiasa mengurai informasi satu per satu. Justru dari proses baca pola dan angka ini ketertarikanku sama dunia data analyst ikut tumbuh.
+            </p>
+        </div>
     </div>
 
     <!-- Bahasa Indonesia -->
-    <div style="
+    <div class="anim-card akad-card" style="
         background-color: #cdd7e6;
         padding: 15px;
         margin: 15px 0;
@@ -128,7 +349,7 @@
         border-left: 5px solid #3a5074;
     ">
         <h3 style="margin-top: 0; color: #3a5074;">
-            📚 Bahasa Indonesia
+            📚 Bahasa Indonesia <span class="click-badge">Dipilih ✓</span>
         </h3>
         <p style="color: #3a5074;">
             Mampu memahami bacaan, menulis teks,
@@ -149,10 +370,19 @@
         <p style="font-size: 13px; color: #5c7095;">
             Contoh penguasaan: 95%
         </p>
+        <button type="button" class="view-detail-btn" data-target="detail-bind">
+            View Detail ▾
+        </button>
+        <div id="detail-bind" class="detail-panel">
+            <p class="detail-title">Cerita Belajar Bahasa Indonesia</p>
+            <p class="detail-story">
+                Ini salah satu ruang ternyaman buatku karena nyambung banget sama hobiku nulis. Di sini aku belajar merangkai kalimat biar lebih hidup, menyusun argumen dengan runtut, dan menuangkan ide cerita maupun opini ke dalam tulisan.
+            </p>
+        </div>
     </div>
 
     <!-- Bahasa Inggris -->
-    <div style="
+    <div class="anim-card akad-card" style="
         background-color: #cdd7e6;
         padding: 15px;
         margin: 15px 0;
@@ -160,7 +390,7 @@
         border-left: 5px solid #8293b4;
     ">
         <h3 style="margin-top: 0; color: #3a5074;">
-            🌎 Bahasa Inggris
+            🌎 Bahasa Inggris <span class="click-badge">Dipilih ✓</span>
         </h3>
         <p style="color: #3a5074;">
             Mampu memahami kosakata, membaca teks,
@@ -181,10 +411,19 @@
         <p style="font-size: 13px; color: #5c7095;">
             Contoh penguasaan: 90%
         </p>
+        <button type="button" class="view-detail-btn" data-target="detail-bing">
+            View Detail ▾
+        </button>
+        <div id="detail-bing" class="detail-panel">
+            <p class="detail-title">Cerita Belajar Bahasa Inggris</p>
+            <p class="detail-story">
+                Belajar bahasa Inggris bikin cakrawala bacaku makin luas, terutama pas lagi cari referensi tulisan atau materi baru. Pelan-pelan aku melatih diri supaya nggak cuma ngerti isinya, tapi juga lebih pede nyampein gagasan dalam bahasa Inggris.
+            </p>
+        </div>
     </div>
 
     <!-- Informatika -->
-    <div style="
+    <div class="anim-card akad-card" style="
         background-color: #cdd7e6;
         padding: 15px;
         margin: 15px 0;
@@ -192,7 +431,7 @@
         border-left: 5px solid #3a5074;
     ">
         <h3 style="margin-top: 0; color: #3a5074;">
-            💻 Informatika
+            💻 Informatika <span class="click-badge">Dipilih ✓</span>
         </h3>
         <p style="color: #3a5074;">
             Memahami dasar komputer, algoritma,
@@ -213,10 +452,19 @@
         <p style="font-size: 13px; color: #5c7095;">
             Contoh penguasaan: 90%
         </p>
+        <button type="button" class="view-detail-btn" data-target="detail-inf">
+            View Detail ▾
+        </button>
+        <div id="detail-inf" class="detail-panel">
+            <p class="detail-title">Cerita Belajar Informatika</p>
+            <p class="detail-story">
+                Dari pelajaran ini aku bisa lihat bagaimana kode-kode sederhana berubah jadi tampilan halaman web yang rapi dan hidup. Rasanya seru banget waktu nyoba ngatur tata letak, warna, sampai interaksi kecil seperti di portofolio ini.
+            </p>
+        </div>
     </div>
 
     <!-- Fisika -->
-    <div style="
+    <div class="anim-card akad-card" style="
         background-color: #cdd7e6;
         padding: 15px;
         margin: 15px 0;
@@ -224,7 +472,7 @@
         border-left: 5px solid #8293b4;
     ">
         <h3 style="margin-top: 0; color: #3a5074;">
-            💡 Fisika
+            💡 Fisika <span class="click-badge">Dipilih ✓</span>
         </h3>
         <p style="color: #3a5074;">
             Memahami rumus dasar fisika, mampu menganalisis soal cerita untuk membuat penyelesaian
@@ -244,6 +492,15 @@
         <p style="font-size: 13px; color: #5c7095;">
             Contoh penguasaan: 80%
         </p>
+        <button type="button" class="view-detail-btn" data-target="detail-fis">
+            View Detail ▾
+        </button>
+        <div id="detail-fis" class="detail-panel">
+            <p class="detail-title">Cerita Belajar Fisika</p>
+            <p class="detail-story">
+                Fisika ngajarin aku buat sabar membedah situasi soal cerita sebelum buru-buru milih rumus. Pas ketemu alur logika yang pas, rasanya kayak nyusun puzzle yang akhirnya klop.
+            </p>
+        </div>
     </div>
 
 </section>
@@ -252,7 +509,7 @@
     <!-- Bagian Proyek -->
    
 <!-- Bagian Proyek dan Karya Saya -->
-<section style="
+<section class="anim-section anim-delay-3" style="
     background-color: #e4ebf4;
     padding: 25px;
     margin: 20px auto;
@@ -280,7 +537,7 @@
     </p>
 
     <!-- Proyek 1 -->
-    <div style="
+    <div class="anim-card" style="
         background-color: #cdd7e6;
         padding: 18px;
         margin: 18px 0;
@@ -293,7 +550,7 @@
             font-weight: bold;
             margin-top: 0;
         ">
-            INFORMATIKA
+            INFORMATIKA <span class="click-badge">Dilihat ✓</span>
         </p>
 
         <h3 style="color: #3a5074;">Website Portofolio Pribadi</h3>
@@ -307,12 +564,12 @@
         <p style="font-size: 13px; color: #5c7095;">
             Kemampuan: HTML, CSS, desain web.
         </p>
-        <a href="projek 1.html" 
+        <a href="projek 1.html" class="anim-btn"
            style="display: inline-block; background-color: #3a5074; color: #cdd7e6; padding: 8px 16px; border-radius: 6px; text-decoration: none;">lihat project</a>
     </div>
 
     <!-- Proyek 2 -->
-    <div style="
+    <div class="anim-card" style="
         background-color: #cdd7e6;
         padding: 18px;
         margin: 18px 0;
@@ -325,7 +582,7 @@
             font-weight: bold;
             margin-top: 0;
         ">
-            SENI BUDAYA
+            SENI BUDAYA <span class="click-badge">Dilihat ✓</span>
         </p>
 
         <h3 style="color: #3a5074;"> Lukisan dan karya lainnya</h3>
@@ -338,13 +595,13 @@
             Kemampuan: riset, desain, komunikasi.
         </p>
 
-        <a href="project 2.html" 
+        <a href="project 2.html" class="anim-btn"
            style="display: inline-block; background-color: #5c7095; color: #cdd7e6; padding: 8px 16px; border-radius: 6px; text-decoration: none;">lihat project</a>
            
     </div>
 
     <!-- Proyek 3 -->
-    <div style="
+    <div class="anim-card" style="
         background-color: #cdd7e6;
         padding: 18px;
         margin: 18px 0;
@@ -357,7 +614,7 @@
             font-weight: bold;
             margin-top: 0;
         ">
-            CREATOR
+            CREATOR <span class="click-badge">Dilihat ✓</span>
         </p>
 
         <h3 style="color: #3a5074;"> Content Creator </h3>
@@ -371,7 +628,7 @@
         </p>
 
       
-        <a href="project 3.html" 
+        <a href="project 3.html" class="anim-btn"
            style="display: inline-block; background-color: #8293b4; color: #cdd7e6; padding: 8px 16px; border-radius: 6px; text-decoration: none;">lihat project</a>
 
     </div>
@@ -381,7 +638,7 @@
     <!-- Bagian Kontak -->
     
 <!-- Bagian Hubungi Saya -->
-<section style="
+<section class="anim-section anim-delay-4" style="
     background-color: #3a5074;
     color: #cdd7e6;
     padding: 35px 22px;
@@ -416,6 +673,8 @@
         href="https://wa.me/6285147161897"
         target="_blank"
         rel="noopener noreferrer"
+        class="anim-btn"
+        data-toast="Membuka WhatsApp..."
         style="
             display: block;
             background-color: #5c7095;
@@ -446,6 +705,8 @@
         href="https://www.instagram.com/saturnusxy/"
         target="_blank"
         rel="noopener noreferrer"
+        class="anim-btn"
+        data-toast="Membuka Instagram..."
         style="
             display: block;
             background-color: #8293b4;
@@ -474,6 +735,8 @@
     <!-- Tombol Email -->
     <a
         href="keyvarapradipta@gmail.com"
+        class="anim-btn"
+        data-toast="Menyiapkan email..."
         style="
             display: block;
             background-color: #a7b3ce;
@@ -523,6 +786,84 @@
             &copy; 2026 Ann. Dibuat dengan HTML dan CSS Inline.
         </p>
     </footer>
+
+    <div id="toast" class="toast-notif"></div>
+
+    <script>
+        const toastEl = document.getElementById("toast");
+        let toastTimer;
+
+        function showToast(message) {
+            toastEl.textContent = message;
+            toastEl.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove("show");
+            }, 1800);
+        }
+
+        function createRipple(event, element) {
+            const rect = element.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = event.clientX - rect.left - size / 2;
+            const y = event.clientY - rect.top - size / 2;
+
+            const ripple = document.createElement("span");
+            ripple.className = "ripple-circle";
+            ripple.style.width = `${size}px`;
+            ripple.style.height = `${size}px`;
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+
+            element.appendChild(ripple);
+            ripple.addEventListener("animationend", () => ripple.remove());
+        }
+
+        const fotoProfil = document.querySelector(".anim-foto");
+        if (fotoProfil) {
+            fotoProfil.addEventListener("click", () => {
+                fotoProfil.classList.remove("is-pulsing");
+                void fotoProfil.offsetWidth;
+                fotoProfil.classList.add("is-pulsing");
+                showToast("Halo, Salsabila Anindya!");
+            });
+        }
+
+        document.querySelectorAll(".view-detail-btn").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const card = btn.closest(".anim-card");
+                if (card) {
+                    createRipple(e, card);
+                    card.classList.add("is-active");
+                }
+                const targetId = btn.getAttribute("data-target");
+                const panel = document.getElementById(targetId);
+                if (panel) {
+                    const isOpen = panel.classList.toggle("open");
+                    btn.textContent = isOpen ? "Hide Detail ▴" : "View Detail ▾";
+                }
+            });
+        });
+
+        document.querySelectorAll(".anim-card").forEach((card) => {
+            card.addEventListener("click", (e) => {
+                if (e.target.closest("a, button, .detail-panel")) return;
+                createRipple(e, card);
+                card.classList.toggle("is-active");
+            });
+        });
+
+        document.querySelectorAll(".anim-btn").forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                createRipple(e, btn);
+                const toastMsg = btn.getAttribute("data-toast");
+                if (toastMsg) {
+                    showToast(toastMsg);
+                }
+            });
+        });
+    </script>
 
 </body>
 </html>
