@@ -1,0 +1,68 @@
+/* CSS EKSTERNAL - HALAMAN PROYEK INFORMATIKA */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: Arial, Helvetica, sans-serif;
+  background: #fdf6ef; color: #1C2F4D; line-height: 1.6;
+}
+.site-header { background: linear-gradient(135deg, #1C2F4D, #93AEBF); color: #fdf6ef; padding: 0 7%; }
+.navbar {
+  max-width: 1100px; margin: auto; min-height: 72px;
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+}
+.brand { color: #fdf6ef; text-decoration: none; font-weight: bold; font-size: 18px; }
+.back-link { color: #F2CEAE; text-decoration: none; font-size: 14px; }
+.back-link:hover, .footer a:hover { text-decoration: underline; }
+.hero { max-width: 850px; margin: auto; text-align: center; padding: 65px 15px 75px; }
+.eyebrow { display: inline-block; color: #F2CEAE; font-size: 12px; font-weight: bold; letter-spacing: 2px; margin-bottom: 12px; }
+.hero h1 { margin: 0 0 14px; font-size: clamp(32px, 5vw, 48px); line-height: 1.15; }
+.hero p { max-width: 650px; margin: auto; color: #fdf6ef; font-size: 16px; }
+.container { width: min(1100px, 90%); margin: 0 auto; }
+.intro { text-align: center; padding: 48px 10px 28px; }
+.intro h2 { margin: 0 0 8px; color: #1C2F4D; font-size: 27px; }
+.intro p { max-width: 650px; margin: auto; color: #5b6d85; }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding: 15px 0 45px; }
+.project-card {
+  background: #F2CEAE; border-radius: 15px; overflow: hidden;
+  border: 1px solid #e6baa0;
+  box-shadow: 0 5px 18px rgba(28, 47, 77, .07);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.project-card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(28, 47, 77, .13); }
+.project-visual { min-height: 145px; display: flex; justify-content: center; align-items: center; }
+.project-visual span { font-size: 55px; }
+.visual-blue { background: #93AEBF; }
+.visual-green { background: #D48D91; }
+.visual-purple { background: #b8c8d8; }
+.visual-orange { background: #f7dec8; }
+.visual-pink { background: #e8b8ba; }
+.visual-teal { background: #adc4d4; }
+.visual-yellow { background: #f5d8be; }
+.visual-slate { background: #c5b4b2; }
+.project-content { padding: 21px; }
+.category { color: #400D01; font-size: 11px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; }
+.project-content h3 { margin: 7px 0; color: #1C2F4D; font-size: 20px; }
+.project-content p { color: #400D01; font-size: 14px; margin: 0 0 15px; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+.tags span { background: #fdf6ef; color: #1C2F4D; padding: 5px 9px; border-radius: 20px; font-size: 11px; font-weight: bold; }
+.project-link { display: inline-block; color: #1C2F4D; font-size: 14px; font-weight: bold; text-decoration: none; }
+.project-link:hover { color: #400D01; text-decoration: underline; }
+.note { background: #93AEBF; border-radius: 15px; padding: 28px; text-align: center; margin: 5px 0 45px; }
+.note h2 { margin: 0 0 8px; color: #1C2F4D; }
+.note p { color: #1C2F4D; margin: 0; }
+.footer { background: #1C2F4D; color: #F2CEAE; text-align: center; padding: 25px 15px; font-size: 13px; }
+.footer p { margin: 0 0 7px; }
+.footer a { color: #93AEBF; text-decoration: none; }
+
+@media (max-width: 650px) {
+  .site-header { padding: 0 5%; }
+  .navbar { min-height: 65px; }
+  .brand { font-size: 15px; }
+  .back-link { font-size: 12px; }
+  .hero { padding: 48px 5px 55px; }
+  .hero p { font-size: 14px; }
+  .container { width: 92%; }
+  .project-grid { grid-template-columns: 1fr; gap: 17px; }
+  .project-visual { min-height: 125px; }
+  .intro { padding-top: 35px; }
+}
