@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #09192f, #112d4e, #1e56a0);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(114, 214, 255, 0.3);
+            border-radius: 20px;
+            padding: 28px 22px 24px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 15, 40, 0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            min-height: 28px;
+            gap: 8px;
+        }
+
+        .step-indicator {
+            font-size: 0.72rem;
+            color: #90e0ef;
+            background: rgba(9, 25, 47, 0.45);
+            border: 1px solid rgba(114, 214, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .top-controls {
+            display: flex;
+            gap: 6px;
+        }
+
+        .sound-toggle {
+            background: rgba(9, 25, 47, 0.55);
+            border: 1px solid rgba(114, 214, 255, 0.35);
+            color: #caf0f8;
+            border-radius: 999px;
+            padding: 5px 10px;
+            font-size: 0.72rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .sound-toggle:hover {
+            background: rgba(0, 180, 216, 0.25);
+        }
+
+        .sound-toggle:active {
+            transform: scale(0.95);
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.45s ease forwards;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shakeCard {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-5px) rotate(-2deg); }
+            50% { transform: translateX(5px) rotate(2deg); }
+            75% { transform: translateX(-4px) rotate(-1deg); }
+        }
+
+        @keyframes popReveal {
+            0% { transform: scale(0.88); }
+            60% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 1.65rem;
+            margin-bottom: 8px;
+            color: #72d6ff;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            margin-bottom: 8px;
+            color: #90e0ef;
+        }
+
+        p {
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: #dbe2ef;
+            margin-bottom: 16px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #0077b6, #00b4d8);
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+            box-shadow: 0 5px 15px rgba(0, 180, 216, 0.35);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: rgba(9, 25, 47, 0.65);
+            border: 1px solid rgba(114, 214, 255, 0.4);
+            box-shadow: none;
+            padding: 8px 14px;
+            font-size: 0.8rem;
+        }
+
+        .btn-wa {
+            background: linear-gradient(45deg, #128c7e, #25d366);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.35);
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Styling Kue & Lilin */
+        .cake-box {
+            margin: 26px auto 16px;
+            position: relative;
+            width: 120px;
+            height: 100px;
+        }
+
+        .cake {
+            width: 120px;
+            height: 60px;
+            background: #48cae4;
+            border-radius: 10px 10px 5px 5px;
+            position: absolute;
+            bottom: 0;
+            box-shadow: inset 0 -10px 0 #0096c7;
+            transition: transform 0.25s ease;
+        }
+
+        .cake.celebrate {
+            transform: scale(1.06);
+        }
+
+        .frosting {
+            width: 120px;
+            height: 20px;
+            background: #caf0f8;
+            border-radius: 10px 10px 15px 15px;
+            position: absolute;
+            top: 0;
+        }
+
+        .candle {
+            width: 12px;
+            height: 35px;
+            background: repeating-linear-gradient(45deg, #fff, #fff 5px, #0077b6 5px, #0077b6 10px);
+            position: absolute;
+            top: -35px;
+            left: 54px;
+            border-radius: 3px;
+        }
+
+        .flame {
+            width: 16px;
+            height: 24px;
+            background: #ffdd00;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -26px;
+            left: -2px;
+            box-shadow: 0 0 15px #ffdd00, 0 0 30px #ff8800;
+            animation: flicker 0.5s infinite alternate;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .flame.out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); }
+            100% { transform: scale(1.1) rotate(2deg); }
+        }
+
+        /* Galeri Foto Interaktif */
+        .photo-frame {
+            background: rgba(202, 240, 248, 0.12);
+            border: 1.5px solid rgba(114, 214, 255, 0.4);
+            border-radius: 16px;
+            padding: 10px;
+            margin-bottom: 14px;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+            transition: opacity 0.25s ease;
+        }
+
+        .photo-caption {
+            font-size: 0.8rem;
+            color: #caf0f8;
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+
+        .photo-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .photo-counter {
+            font-size: 0.75rem;
+            color: #90e0ef;
+            font-weight: 600;
+        }
+
+        /* Kartu Ucapan */
+        .card-message {
+            background: rgba(9, 25, 47, 0.45);
+            border: 1px solid rgba(114, 214, 255, 0.15);
+            padding: 14px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            text-align: left;
+            font-size: 0.88rem;
+            min-height: 90px;
+            color: #f9f7f7;
+        }
+
+        /* Mystery Voucher Grid */
+        .mystery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .mystery-card {
+            background: linear-gradient(160deg, rgba(0, 119, 182, 0.35), rgba(9, 25, 47, 0.7));
+            border: 1.5px dashed #72d6ff;
+            border-radius: 14px;
+            padding: 16px 8px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.25s, border-color 0.25s, opacity 0.25s;
+            min-height: 118px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mystery-card:hover:not(.locked) {
+            transform: translateY(-3px);
+            background: linear-gradient(160deg, rgba(0, 180, 216, 0.45), rgba(17, 45, 78, 0.8));
+        }
+
+        .mystery-card.shaking {
+            animation: shakeCard 0.35s ease;
+        }
+
+        .mystery-icon {
+            font-size: 1.7rem;
+            margin-bottom: 6px;
+        }
+
+        .mystery-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #caf0f8;
+        }
+
+        .mystery-sub {
+            font-size: 0.68rem;
+            color: #90e0ef;
+            margin-top: 2px;
+        }
+
+        .mystery-card.revealed {
+            background: linear-gradient(145deg, rgba(0, 180, 216, 0.45), rgba(0, 119, 182, 0.65));
+            border: 2px solid #caf0f8;
+            box-shadow: 0 0 18px rgba(114, 214, 255, 0.4);
+            animation: popReveal 0.35s ease;
+        }
+
+        .mystery-card.dimmed {
+            opacity: 0.45;
+            border-style: solid;
+            border-color: rgba(114, 214, 255, 0.25);
+        }
+
+        .mystery-card.locked {
+            cursor: default;
+        }
+
+        .claimed-box {
+            display: none;
+            background: rgba(0, 180, 216, 0.2);
+            border: 1px solid #72d6ff;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 0.85rem;
+            color: #e0fbfc;
+            margin-bottom: 12px;
+        }
+
+        .claimed-box.show {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .wa-area {
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        .wa-area.show {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .wa-tip {
+            font-size: 0.75rem;
+            color: #caf0f8;
+            margin-bottom: 8px;
+            margin-top: -2px;
+        }
+
+        .copy-status {
+            font-size: 0.75rem;
+            color: #90e0ef;
+            min-height: 18px;
+            margin-top: 4px;
+        }
+
+        /* Canvas Konfeti */
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti"></canvas>
+    <audio id="bgMusic" loop></audio>
+
+    <div class="container">
+        <div class="top-bar">
+            <span class="step-indicator" id="stepBadge">Step 1 / 4</span>
+            <div class="top-controls">
+                <button class="sound-toggle" id="replaySongBtn" onclick="playBirthdayMelody(true)" title="Putar ulang lagu">🎵 Lagu</button>
+                <button class="sound-toggle" id="soundBtn" onclick="toggleSound()">🔊 ON</button>
+            </div>
+        </div>
+
+        <!-- STEP 1: Pembuka -->
+        <div class="step active" id="step1">
+            <h1>HaLoOo Rinuttt</h1>
+            <p>Ada kejutan kecil di balik halaman ini. Siap buat mulai?</p>
+            <button class="btn" onclick="playClick(); nextStep(2)">Mulai Kejutan ✨</button>
+        </div>
+
+        <!-- STEP 2: Tiup Lilin -->
+        <div class="step" id="step2">
+            <h1>Make a Wish! 🎂</h1>
+            <p>Buat harapan terbaikmu tahun ini, lalu <b>tap api lilinnya</b> atau coba <b>tiup lewat mic</b>!</p>
+            
+            <div class="cake-box">
+                <div class="cake" id="cakeEl">
+                    <div class="frosting"></div>
+                    <div class="candle">
+                        <div class="flame" id="flame" onclick="blowCandle()"></div>
+                    </div>
+                </div>
+            </div>
+            <p id="hint" style="font-size: 0.8rem; color: #72d6ff;">(Sentuh apinya untuk meniup)</p>
+            <button class="btn btn-secondary" id="micBtn" onclick="startMicBlow()">🎙️ Tiup Pakai Mic</button>
+        </div>
+
+        <!-- STEP 3: Galeri Foto Interaktif & Pesan Utama -->
+        <div class="step" id="step3">
+            <!-- GANTI NAMA DI SINI -->
+            <h1>Happy Birthday, CHARINA RINUTTTTT! 🎉</h1>
+
+            <div class="photo-frame">
+                <img id="galleryImg" src="foto-1.jpg" alt="Foto Kejutan">
+                <p class="photo-caption" id="galleryCaption">📸 Momen favorit #1 — our memory</p>
+                <div class="photo-nav">
+                    <button class="btn btn-secondary" onclick="prevPhoto()">← Prev</button>
+                    <span class="photo-counter" id="photoCounter">1 / 3</span>
+                    <button class="btn btn-secondary" onclick="nextPhoto()">Next →</button>
+                </div>
+            </div>
+
+            <div class="card-message" id="typing-text"></div>
+
+            <button class="btn" id="toVoucherBtn" onclick="playClick(); nextStep(4)" disabled>Buka Mystery Voucher 🎁</button>
+        </div>
+
+        <!-- STEP 4: Mystery Voucher (Blind Pick) -->
+        <div class="step" id="step4">
+            <h2>Mystery Voucher 🎁</h2>
+            <p>Isinya masih rahasia! Tap <b>satu kartu</b> buat ngebuka hadiah vouchermu.</p>
+
+            <div class="mystery-grid" id="mysteryGrid"></div>
+
+            <div class="claimed-box" id="claimedBox"></div>
+
+            <div class="wa-area" id="waArea">
+                <a class="btn btn-wa" id="waShareBtn" href="#" target="_blank" rel="noopener noreferrer">Kirim Hasil ke WhatsApp 💬</a>
+                <button class="btn btn-secondary" id="copyBtn" onclick="copyVoucherText()">📋 Salin Teks Hasil</button>
+                <p class="wa-tip">💡 Screenshot dulu layar ini, lalu lampirkan fotonya saat kirim pesan WA ya!</p>
+                <div class="copy-status" id="copyStatus"></div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn" onclick="playClick(); nextStep(3)">← Kembali</button>
+                <button class="btn" onclick="location.reload()">Ulangi 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================= PENGATURAN YANG BISA DIGANTI =================
+        const birthdayMessage = "Happy birthday! Wishing you a year full of plot twists yang bagus-bagus, rezeki lancar, pikiran tenang, dan hari-hari yang makin seru. Jangan lupa istirahat di sela-sela kesibukanmu dan nikmati setiap prosesnya. Enjoy your day to the fullest!🥳✨";
+
+        const photoList = [
+            {
+                src: "foto-1.jpg",
+                caption: "📸 Momen favorit #1 — our memory"
+            },
+            {
+                src: "foto-2.jpg",
+                caption: "💙 Momen seru #2 — selalu ingat hari-hari asik ini"
+            },
+            {
+                src: "foto-3.jpg",
+                caption: "✨ Momen spesial #3 — wish you even more happiness ahead!"
+            }
+        ];
+
+        const whatsappNumber = "082297118148";
+        const customMusicUrl ="";
+
+        const mysteryVouchers = [
+            {
+                icon: "☕",
+                title: "Traktir kopi/boba",
+                note: "1x minuman favorit pilihanmu."
+            },
+            {
+                icon: "🍜",
+                title: "seblak for u",
+                note: "1x jajan seblak."
+            },
+            {
+                icon: "✨",
+                title: "transfer e-wallet",
+                note: "cair bulan januari yaa."
+            }
+        ];
+        // ===============================================================
+
+        let soundEnabled = true;
+        let audioCtx = null;
+        let scheduledTimers = [];
+        let activeOscillators = [];
+        let hasTyped = false;
+        let voucherPicked = false;
+        let currentPhotoIndex = 0;
+        let lastWaMessage = "";
+        let micStream = null;
+        let micMonitorId = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === "suspended") {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function clearScheduledNotes() {
+            scheduledTimers.forEach(id => clearTimeout(id));
+            scheduledTimers = [];
+
+            activeOscillators.forEach(osc => {
+                try {
+                    osc.stop();
+                    osc.disconnect();
+                } catch (_) {}
+            });
+            activeOscillators = [];
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById("soundBtn");
+            const bgMusic = document.getElementById("bgMusic");
+
+            if (soundEnabled) {
+                btn.innerText = "🔊 ON";
+                getAudioContext();
+                if (customMusicUrl && bgMusic.src) {
+                    bgMusic.play().catch(() => {});
+                }
+            } else {
+                btn.innerText = "🔇 OFF";
+                clearScheduledNotes();
+                if (!bgMusic.paused) {
+                    bgMusic.pause();
+                }
+            }
+        }
+
+        function playTone(freq, duration, delay = 0, type = "sine", volume = 0.12, trackMelody = false) {
+            if (!soundEnabled) return;
+            const ctx = getAudioContext();
+            if (!ctx) return;
+
+            const timerId = setTimeout(() => {
+                if (!soundEnabled) return;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+
+                gain.gain.setValueAtTime(0.001, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (trackMelody) {
+                    activeOscillators.push(osc);
+                }
+
+                osc.start();
+                osc.stop(ctx.currentTime + duration + 0.03);
+            }, delay);
+
+            if (trackMelody) {
+                scheduledTimers.push(timerId);
+            }
+        }
+
+        function playClick() {
+            playTone(580, 0.09, 0, "triangle", 0.1, false);
+        }
+
+        function playRevealSound() {
+            playTone(523.25, 0.14, 0, "triangle", 0.12, false);
+            playTone(659.25, 0.14, 110, "triangle", 0.12, false);
+            playTone(783.99, 0.25, 220, "sine", 0.14, false);
+        }
+
+        // Melodi "Happy Birthday" lengkap dari awal sampai akhir (4 baris penuh)
+        function playBirthdayMelody(restart = false) {
+            if (!soundEnabled) return;
+
+            const bgMusic = document.getElementById("bgMusic");
+            if (customMusicUrl) {
+                bgMusic.src = customMusicUrl;
+                if (restart) bgMusic.currentTime = 0;
+                bgMusic.play().catch(() => {});
+                return;
+            }
+
+            if (restart) {
+                clearScheduledNotes();
+            }
+
+            // [frekuensi Hz, durasi detik, jeda mulai ms]
+            const fullSong = [
+                // Baris 1: Hap-py birth-day to you
+                [392.00, 0.24, 0],      // G4
+                [392.00, 0.24, 280],    // G4
+                [440.00, 0.46, 560],    // A4
+                [392.00, 0.46, 1060],   // G4
+                [523.25, 0.46, 1560],   // C5
+                [493.88, 0.85, 2060],   // B4
+
+                // Baris 2: Hap-py birth-day to you
+                [392.00, 0.24, 3050],   // G4
+                [392.00, 0.24, 3330],   // G4
+                [440.00, 0.46, 3610],   // A4
+                [392.00, 0.46, 4110],   // G4
+                [587.33, 0.46, 4610],   // D5
+                [523.25, 0.85, 5110],   // C5
+
+                // Baris 3: Hap-py birth-day dear [nama]
+                [392.00, 0.24, 6100],   // G4
+                [392.00, 0.24, 6380],   // G4
+                [783.99, 0.46, 6660],   // G5
+                [659.25, 0.46, 7160],   // E5
+                [523.25, 0.46, 7660],   // C5
+                [493.88, 0.46, 8160],   // B4
+                [440.00, 0.80, 8660],   // A4
+
+                // Baris 4: Hap-py birth-day to you (penutup lengkap)
+                [698.46, 0.24, 9600],   // F5
+                [698.46, 0.24, 9880],   // F5
+                [659.25, 0.46, 10160],  // E5
+                [523.25, 0.46, 10660],  // C5
+                [587.33, 0.46, 11160],  // D5
+                [523.25, 1.05, 11660]   // C5 (final)
+            ];
+
+            fullSong.forEach(([freq, dur, delay]) => {
+                playTone(freq, dur, delay, "triangle", 0.11, true);
+            });
+        }
+
+        function stopMicMonitor() {
+            if (micMonitorId) {
+                cancelAnimationFrame(micMonitorId);
+                micMonitorId = null;
+            }
+            if (micStream) {
+                micStream.getTracks().forEach(track => track.stop());
+                micStream = null;
+            }
+        }
+
+        async function startMicBlow() {
+            const flame = document.getElementById("flame");
+            if (flame.classList.contains("out")) return;
+
+            const hint = document.getElementById("hint");
+            const micBtn = document.getElementById("micBtn");
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                hint.innerText = "Mic tidak didukung di browser ini, tap saja apinya ya!";
+                return;
+            }
+
+            try {
+                micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                const ctx = getAudioContext();
+                const source = ctx.createMediaStreamSource(micStream);
+                const analyser = ctx.createAnalyser();
+                analyser.fftSize = 256;
+                source.connect(analyser);
+
+                const dataArray = new Uint8Array(analyser.frequencyBinCount);
+                micBtn.disabled = true;
+                hint.innerText = "🎙️ Mendengarkan... coba tiup ke arah mic!";
+
+                const detectBlow = () => {
+                    if (document.getElementById("flame").classList.contains("out")) {
+                        stopMicMonitor();
+                        return;
+                    }
+                    analyser.getByteFrequencyData(dataArray);
+                    let sum = 0;
+                    for (let i = 0; i < dataArray.length; i++) {
+                        sum += dataArray[i];
+                    }
+                    const avg = sum / dataArray.length;
+
+                    if (avg > 55) {
+                        stopMicMonitor();
+                        blowCandle();
+                        return;
+                    }
+                    micMonitorId = requestAnimationFrame(detectBlow);
+                };
+
+                detectBlow();
+            } catch (err) {
+                hint.innerText = "Izin mic tidak aktif — kamu tetap bisa tap apinya buat meniup!";
+            }
+        }
+
+        function renderPhoto(index) {
+            if (!photoList.length) return;
+            const item = photoList[index];
+            const img = document.getElementById("galleryImg");
+            const caption = document.getElementById("galleryCaption");
+            const counter = document.getElementById("photoCounter");
+
+            img.style.opacity = "0.35";
+            setTimeout(() => {
+                img.src = item.src;
+                caption.innerText = item.caption;
+                counter.innerText = `${index + 1} / ${photoList.length}`;
+                img.style.opacity = "1";
+            }, 120);
+        }
+
+        function nextPhoto() {
+            playClick();
+            currentPhotoIndex = (currentPhotoIndex + 1) % photoList.length;
+            renderPhoto(currentPhotoIndex);
+        }
+
+        function prevPhoto() {
+            playClick();
+            currentPhotoIndex = (currentPhotoIndex - 1 + photoList.length) % photoList.length;
+            renderPhoto(currentPhotoIndex);
+        }
+
+        function shuffleArray(array) {
+            const copy = [...array];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function renderMysteryCards() {
+            const grid = document.getElementById("mysteryGrid");
+            grid.innerHTML = "";
+            const shuffled = shuffleArray(mysteryVouchers);
+
+            shuffled.forEach((item, index) => {
+                const card = document.createElement("div");
+                card.className = "mystery-card";
+                card.innerHTML = `
+                    <div class="mystery-icon">❓</div>
+                    <div class="mystery-label">Kartu #${index + 1}</div>
+                    <div class="mystery-sub">Tap buka</div>
+                `;
+                card.addEventListener("click", () => handleMysteryTap(card, item));
+                grid.appendChild(card);
+            });
+        }
+
+        function handleMysteryTap(selectedCard, item) {
+            if (voucherPicked) return;
+            voucherPicked = true;
+
+            playClick();
+            selectedCard.classList.add("shaking");
+
+            setTimeout(() => {
+                selectedCard.classList.remove("shaking");
+                playRevealSound();
+
+                const allCards = document.querySelectorAll(".mystery-card");
+                allCards.forEach((c) => {
+                    c.classList.add("locked");
+                    if (c !== selectedCard) {
+                        c.classList.add("dimmed");
+                    }
+                });
+
+                selectedCard.classList.add("revealed");
+                selectedCard.innerHTML = `
+                    <div class="mystery-icon">${item.icon}</div>
+                    <div class="mystery-label">${item.title}</div>
+                    <div class="mystery-sub">Terpilih!</div>
+                `;
+
+                const claimedBox = document.getElementById("claimedBox");
+                claimedBox.innerHTML = `🎉 Kamu dapat: <b>${item.title}</b><br><span style="font-size:0.78rem; color:#caf0f8;">${item.note} Screenshot layar ini buat klaim!</span>`;
+                claimedBox.classList.add("show");
+
+                lastWaMessage = `Aku baru aja buka kejutan birthday-nya dan dapet mystery voucher: *${item.title}* (${item.note}) 🎁✨\n\n(Screenshot voucher-nya menyusul ya!)`;
+                const waUrl = whatsappNumber
+                    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lastWaMessage)}`
+                    : `https://wa.me/?text=${encodeURIComponent(lastWaMessage)}`;
+
+                const waBtn = document.getElementById("waShareBtn");
+                waBtn.href = waUrl;
+                document.getElementById("waArea").classList.add("show");
+            }, 340);
+        }
+
+        function copyVoucherText() {
+            if (!lastWaMessage) return;
+            playClick();
+            const statusEl = document.getElementById("copyStatus");
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(lastWaMessage)
+                    .then(() => {
+                        statusEl.innerText = "Teks hasil berhasil disalin!";
+                    })
+                    .catch(() => {
+                        statusEl.innerText = "Silakan gunakan tombol Kirim Hasil ke WhatsApp.";
+                    });
+            } else {
+                statusEl.innerText = "Silakan gunakan tombol Kirim Hasil ke WhatsApp.";
+            }
+        }
+
+        function nextStep(stepNumber) {
+            if (stepNumber !== 2) {
+                stopMicMonitor();
+            }
+
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            document.getElementById('step' + stepNumber).classList.add('active');
+            document.getElementById('stepBadge').innerText = `Step ${stepNumber} / 4`;
+
+            if (stepNumber === 3 && !hasTyped) {
+                hasTyped = true;
+                typeWriter(birthdayMessage, 0);
+            }
+        }
+
+        function blowCandle() {
+            const flame = document.getElementById('flame');
+            if (flame.classList.contains('out')) return;
+
+            stopMicMonitor();
+            flame.classList.add('out');
+            document.getElementById('cakeEl').classList.add('celebrate');
+            document.getElementById('hint').innerText = "Yeay! Lilin berhasil ditiup 🎉";
+
+            playBirthdayMelody(true);
+            startConfetti();
+
+            setTimeout(() => {
+                nextStep(3);
+            }, 1300);
+        }
+
+        function typeWriter(text, i) {
+            const target = document.getElementById("typing-text");
+            if (i < text.length) {
+                target.innerHTML += text.charAt(i);
+                setTimeout(() => typeWriter(text, i + 1), 32);
+            } else {
+                document.getElementById("toVoucherBtn").disabled = false;
+            }
+        }
+
+        // Script Animasi Konfeti Nuansa Biru & Putih
+        const canvas = document.getElementById("confetti");
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let pieces = [];
+        const colors = ['#00b4d8', '#48cae4', '#90e0ef', '#caf0f8', '#ffffff', '#ffdd00'];
+
+        function startConfetti() {
+            for (let i = 0; i < 110; i++) {
+                pieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    w: Math.random() * 10 + 5,
+                    h: Math.random() * 10 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speed: Math.random() * 3 + 2,
+                    angle: Math.random() * 360
+                });
+            }
+            updateConfetti();
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            pieces.forEach(p => {
+                p.y += p.speed;
+                p.angle += 2;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.angle * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+
+                if (p.y > canvas.height) p.y = -10;
+            });
+            requestAnimationFrame(updateConfetti);
+        }
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        renderPhoto(0);
+        renderMysteryCards();
+    </script>
+</body>
+</html>
